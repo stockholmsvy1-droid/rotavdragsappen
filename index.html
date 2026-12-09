@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rotavdragsappen – planera och maximera ert rotavdrag</title>
+  <meta name="description" content="Räkna ut och planera ert rotavdrag steg för steg, utan inloggning. För fastighetsägare och delägare.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+
+  <header class="sidhuvud">
+    <div class="wrap sidhuvud-rad">
+      <a class="logo" href="#" data-vy-lank="rakna">Rotavdrags<span>appen</span></a>
+      <nav class="flikar" aria-label="Huvudmeny">
+        <button type="button" class="flik" data-vy="rakna" aria-current="page">Räkna</button>
+        <button type="button" class="flik" data-vy="guide">Regelguide</button>
+        <button type="button" class="flik" data-vy="om">Om appen</button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="arsbanner" class="arsbanner" hidden></div>
+
+  <main id="innehall" class="wrap">
+
+    <!-- ===================== RÄKNA (GUIDEN) ===================== -->
+    <section id="vy-rakna" class="vy" aria-labelledby="rakna-rubrik">
+      <div class="intro">
+        <h1 id="rakna-rubrik">Hur mycket rotavdrag kan ni få?</h1>
+        <p>Svara på några korta frågor så räknar vi ut ert rotavdrag och visar hur ni får ut så mycket som möjligt. Ingen inloggning – allt stannar i din webbläsare.</p>
+      </div>
+
+      <ol class="stegrad" id="stegrad" aria-label="Steg i guiden">
+        <li><button type="button" data-steg="1"><span>1</span> Bostaden</button></li>
+        <li><button type="button" data-steg="2"><span>2</span> Arbetet</button></li>
+        <li><button type="button" data-steg="3"><span>3</span> Betalningen</button></li>
+        <li><button type="button" data-steg="4"><span>4</span> Ägarna</button></li>
+        <li><button type="button" data-steg="5"><span>5</span> Resultat</button></li>
+      </ol>
+
+      <form id="guide" class="kort guide" autocomplete="off" novalidate>
+
+        <!-- Steg 1 -->
+        <div class="steg" data-steg="1">
+          <p class="steg-etikett">Steg 1 av 4 · Bostaden</p>
+
+          <fieldset class="fraga">
+            <legend>Vilken sorts bostad gäller det?</legend>
+            <div class="val">
+              <label><input type="radio" name="bostad" value="smahus"><span><b>Villa, radhus eller fritidshus</b><small>Ett hus med en eller två bostäder</small></span></label>
+              <label><input type="radio" name="bostad" value="bostadsratt"><span><b>Bostadsrätt</b><small>Lägenhet eller hus i en bostadsrättsförening</small></span></label>
+              <label><input type="radio" name="bostad" value="agarlagenhet"><span><b>Ägarlägenhet</b><small>Lägenhet som du äger som en egen fastighet</small></span></label>
+              <label><input type="radio" name="bostad" value="hyresratt"><span><b>Hyresrätt eller annan hyrd bostad</b></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="fraga">
+            <legend>Äger ni bostaden när arbetet görs?</legend>
+            <div class="val">
+              <label><input type="radio" name="agande" value="ja"><span><b>Ja, vi står som ägare</b></span></label>
+              <label><input type="radio" name="agande" value="nykopt"><span><b>Vi har just köpt den och ska flytta in</b></span></label>
+              <label><input type="radio" name="agande" value="dold"><span><b>Jag äger en del, men står inte som ägare</b><small>Kallas ”dold ägare”</small></span></label>
+              <label><input type="radio" name="agande" value="nej"><span><b>Nej</b></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="fraga" id="fraga-husalder">
+            <legend>När byggdes huset färdigt?</legend>
+            <p class="hjalp">Spelar bara roll om ni ska bygga om eller bygga till. Året kallas <i>värdeår</i> och står i fastighetstaxeringen.</p>
+            <div class="val">
+              <label><input type="radio" name="husalder" value="over5"><span><b>För mer än fem år sedan</b></span></label>
+              <label><input type="radio" name="husalder" value="under5"><span><b>Under de senaste fem åren</b></span></label>
+              <label><input type="radio" name="husalder" value="vetej"><span><b>Vet inte</b></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="fraga">
+            <legend>Vem ska göra jobbet?</legend>
+            <div class="val">
+              <label><input type="radio" name="utforare" value="foretag"><span><b>Ett företag med F-skatt</b><small>En hantverkare som inte är släkt med er</small></span></label>
+              <label><input type="radio" name="utforare" value="slakt"><span><b>En släkting eller någon i familjen</b><small>Även om personen har eget företag</small></span></label>
+              <label><input type="radio" name="utforare" value="sjalv"><span><b>Vi gör det själva</b></span></label>
+            </div>
+          </fieldset>
+
+          <div class="steg-varningar" data-varningar="1" aria-live="polite"></div>
+        </div>
+
+        <!-- Steg 2 -->
+        <div class="steg" data-steg="2" hidden>
+          <p class="steg-etikett">Steg 2 av 4 · Arbetet</p>
+
+          <div class="fraga">
+            <label class="fraga-rubrik" for="arbete">Vad ska göras?</label>
+            <select id="arbete" name="arbete"></select>
+            <div id="arbete-info" class="arbete-info" aria-live="polite"></div>
+          </div>
+
+          <div class="fraga">
+            <label class="fraga-rubrik" for="arbetskostnad">Vad kostar arbetet?</label>
+            <p class="hjalp">Bara arbetet, inklusive moms. Står det inte på offerten – fråga hantverkaren.</p>
+            <div class="belopp-falt"><input id="arbetskostnad" name="arbetskostnad" type="text" inputmode="numeric" placeholder="t.ex. 120 000"><span>kr</span></div>
+            <details class="forklaring">
+              <summary>Vad räknas som arbetskostnad?</summary>
+              <p>Det hantverkaren tar betalt för själva jobbet. <b>Material, maskiner, resor, restid och avfallshantering räknas inte</b> och ger inget avdrag. Köper ni till exempel bergvärme eller en värmepump till fast pris räknas en fast del av priset som arbete (35 procent för borrning, 30 procent för luftvärmepump).</p>
+            </details>
+          </div>
+
+          <div class="fraga">
+            <label class="fraga-rubrik" for="material">Material och övrigt <span class="valfri">(valfritt)</span></label>
+            <p class="hjalp">Ger inget avdrag, men vi räknar med det i vad ni betalar totalt.</p>
+            <div class="belopp-falt"><input id="material" name="material" type="text" inputmode="numeric" placeholder="0"><span>kr</span></div>
+          </div>
+
+          <div class="steg-varningar" data-varningar="2" aria-live="polite"></div>
+        </div>
+
+        <!-- Steg 3 -->
+        <div class="steg" data-steg="3" hidden>
+          <p class="steg-etikett">Steg 3 av 4 · Betalningen</p>
+
+          <fieldset class="fraga">
+            <legend>Vilket år betalar ni fakturan?</legend>
+            <p class="hjalp">Avdraget räknas på det år ni <b>betalar</b> – inte när fakturan kommer eller när jobbet görs.</p>
+            <div class="val val-rad" id="ar-val"></div>
+          </fieldset>
+
+          <fieldset class="fraga">
+            <legend>Hur betalar ni?</legend>
+            <div class="val">
+              <label><input type="radio" name="betalning" value="elektronisk"><span><b>Med kort, Swish, bankgiro eller överföring</b></span></label>
+              <label><input type="radio" name="betalning" value="kontant"><span><b>Kontant</b></span></label>
+            </div>
+          </fieldset>
+
+          <div class="notis" id="arsskifte-notis-steg3"></div>
+          <div class="steg-varningar" data-varningar="3" aria-live="polite"></div>
+        </div>
+
+        <!-- Steg 4 -->
+        <div class="steg" data-steg="4" hidden>
+          <p class="steg-etikett">Steg 4 av 4 · Ägarna</p>
+
+          <div class="fraga">
+            <p class="fraga-rubrik" id="antal-rubrik">Hur många äger bostaden och delar på fakturan?</p>
+            <p class="hjalp">Varje ägare har ett eget tak. Bara den som äger bostaden och själv betalar sin del kan få avdrag.</p>
+            <div class="raknare" role="group" aria-labelledby="antal-rubrik">
+              <button type="button" id="antal-minus" aria-label="En ägare färre">−</button>
+              <output id="antal" aria-live="polite">1</output>
+              <button type="button" id="antal-plus" aria-label="En ägare till">+</button>
+            </div>
+          </div>
+
+          <div id="personer"></div>
+
+          <div class="knapprad" id="fordela-knappar">
+            <button type="button" class="knapp liten" data-fordela="lika">Dela lika</button>
+            <button type="button" class="knapp liten" data-fordela="basta">Bästa fördelning</button>
+          </div>
+
+          <div class="steg-varningar" data-varningar="4" aria-live="polite"></div>
+        </div>
+
+        <!-- Steg 5: resultat -->
+        <div class="steg" data-steg="5" hidden>
+          <div id="resultat" aria-live="polite"></div>
+
+          <section class="simulering" aria-labelledby="sim-rubrik">
+            <h2 id="sim-rubrik">Testa andra upplägg</h2>
+            <p class="hjalp">Ändra fördelning eller år – allt räknas om direkt.</p>
+            <div id="sim-kontroller"></div>
+            <div id="jamforelse"></div>
+          </section>
+
+          <section class="export">
+            <h2>Spara eller skriv ut</h2>
+            <p class="hjalp">Får en sammanställning att ta med till delägare eller hantverkare. Välj ”Spara som PDF” i utskriftsrutan för att få en fil.</p>
+            <div class="knapprad">
+              <button type="button" class="knapp primar" id="skriv-ut">Skriv ut eller spara som PDF</button>
+              <button type="button" class="knapp" id="borja-om">Börja om</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="livebar" id="livebar" aria-live="polite"></div>
+
+        <div class="navrad">
+          <button type="button" class="knapp" id="tillbaka">Tillbaka</button>
+          <button type="button" class="knapp primar" id="nasta">Nästa</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================== REGELGUIDE ===================== -->
+    <section id="vy-guide" class="vy" hidden aria-labelledby="guide-rubrik">
+      <div class="intro">
+        <h1 id="guide-rubrik">Regelguide</h1>
+        <p>Sök på ett arbete, ett villkor eller ett ord. Till exempel <button type="button" class="lanklik" data-sok="takbyte">takbyte</button>, <button type="button" class="lanklik" data-sok="bostadsrätt">bostadsrätt</button> eller <button type="button" class="lanklik" data-sok="delägare">delägare</button>.</p>
+      </div>
+      <div class="sokruta">
+        <label for="sok" class="visuellt-dold">Sök i regelguiden</label>
+        <input id="sok" type="search" placeholder="Sök, t.ex. takbyte" autocomplete="off">
+      </div>
+      <div class="filter" role="group" aria-label="Visa">
+        <button type="button" data-filter="alla" aria-pressed="true">Allt</button>
+        <button type="button" data-filter="arbete" aria-pressed="false">Arbeten</button>
+        <button type="button" data-filter="regel" aria-pressed="false">Villkor</button>
+        <button type="button" data-filter="exempel" aria-pressed="false">Räkneexempel</button>
+        <button type="button" data-filter="begrepp" aria-pressed="false">Ord och begrepp</button>
+      </div>
+      <p class="traffar" id="traffar" aria-live="polite"></p>
+      <div id="guide-lista" class="guide-lista"></div>
+    </section>
+
+    <!-- ===================== OM APPEN ===================== -->
+    <section id="vy-om" class="vy" hidden aria-labelledby="om-rubrik">
+      <div class="intro">
+        <h1 id="om-rubrik">Om appen</h1>
+      </div>
+      <div id="om-innehall"></div>
+    </section>
+  </main>
+
+  <footer class="sidfot">
+    <div class="wrap" id="sidfot"></div>
+  </footer>
+
+  <div id="utskrift" class="utskrift" aria-hidden="true"></div>
+
+  <script src="js/regler.js"></script>
+  <script src="js/berakning.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
